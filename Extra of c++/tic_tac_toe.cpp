@@ -9,6 +9,7 @@ bool result(char *,char,char);
 bool check_tie(char *);
 int main()
 {
+    srand(time(0));
     char player='X';
     char computer='O';
     bool running=true;
@@ -43,7 +44,7 @@ int main()
     }
     drawboard(space);
     }
-    cout<<"\nThank you for playing ! \n";
+    cout<<"Thank you for playing ! \n";
     return 0;
 }
 void drawboard(char *space)
@@ -77,7 +78,6 @@ void player_move(char *space, char player)
 }
 void computer_move(char *space, char computer)
 {
-   srand(time(0));
    int move;
    while(1){
    move=rand()%9;
@@ -101,14 +101,14 @@ bool result(char *space, char player, char computer)
   }
  else if((space[3] != ' ') && (space[3] == space[4] && space[4] == space[5]))
   {
-     if(space[0]==player)
+     if(space[3]==player)
         cout<<"you win ! \n";
      else
         cout<<"computer wins ! \n";   
   }
   else if((space[6] != ' ') && (space[6] == space[7] && space[7] == space[8]))
   {
-     if(space[0]==player)
+     if(space[6]==player)
         cout<<"you win ! \n";
      else
         cout<<"computer wins ! \n";   
@@ -118,21 +118,21 @@ bool result(char *space, char player, char computer)
 
    else if((space[0] != ' ') && (space[0] == space[3] && space[3] == space[6]))
   {
-     if(space[0]==player)
+    if(space[0]==player)
         cout<<"you win ! \n";
      else
         cout<<"computer wins ! \n";   
   }
   else if((space[1] != ' ') && (space[1] == space[4] && space[4] == space[7]))
   {
-     if(space[0]==player)
+    if(space[1]==player)
         cout<<"you win ! \n";
      else
         cout<<"computer wins ! \n";   
   }
   else if((space[2] != ' ') && (space[2] == space[5] && space[5] == space[8]))
   {
-     if(space[0]==player)
+    if(space[2]==player)
         cout<<"you win ! \n";
      else
         cout<<"computer wins ! \n";   
@@ -141,20 +141,21 @@ bool result(char *space, char player, char computer)
 
     else if((space[0] != ' ') && (space[0] == space[4] && space[4] == space[8]))
     {
-         if(space[0]==player)
+       if(space[0]==player)
             cout<<"you win ! \n";
          else
             cout<<"computer wins ! \n";   
     }
     else if((space[2] != ' ') && (space[2] == space[4] && space[4] == space[6]))
     {
-         if(space[0]==player)
+       if(space[2]==player)
             cout<<"you win ! \n";
          else
             cout<<"computer wins ! \n";   
     }
-    else 
+    else {
     return false;
+    }
     return true;
 
 }
